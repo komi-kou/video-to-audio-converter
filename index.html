@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="ja">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>動画→音声変換ツール</title>
+  <meta name="description" content="Zoom録画などの動画ファイルを音声ファイル（MP3）に変換するツール。ブラウザ内で完結、データは外部送信されません。" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link href="https://fonts.googleapis.com/css2?family=Noto+Sans+JP:wght@400;500;700&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="/style.css" />
+</head>
+<body>
+  <div class="app">
+    <header class="header">
+      <div class="header-inner">
+        <h1>🎬 → 🎵 動画・音声変換ツール</h1>
+        <p class="subtitle">Zoom録画を音声ファイルに変換</p>
+      </div>
+    </header>
+
+    <main class="main">
+      <!-- ステップ1: ファイル選択 -->
+      <section class="card" id="upload-section">
+        <div class="step-badge">STEP 1</div>
+        <h2>動画ファイルを選択</h2>
+        <div class="dropzone" id="dropzone">
+          <div class="dropzone-content">
+            <div class="dropzone-icon">📁</div>
+            <p class="dropzone-text">ここに動画ファイルをドラッグ&ドロップ</p>
+            <p class="dropzone-sub">または</p>
+            <button class="btn btn-select" id="select-btn">ファイルを選択</button>
+            <input type="file" id="file-input" accept="video/*,audio/*" hidden />
+          </div>
+        </div>
+        <p class="hint">対応形式: MP4, MOV, AVI, WebM, MKV など</p>
+      </section>
+
+      <!-- ファイル情報 -->
+      <section class="card hidden" id="file-info-section">
+        <div class="file-info">
+          <div class="file-icon">🎬</div>
+          <div class="file-details">
+            <p class="file-name" id="file-name"></p>
+            <p class="file-size" id="file-size"></p>
+          </div>
+          <button class="btn btn-small btn-reset" id="reset-btn">変更</button>
+        </div>
+      </section>
+
+      <!-- ステップ2: 変換 -->
+      <section class="card hidden" id="convert-section">
+        <div class="step-badge">STEP 2</div>
+        <h2>音声に変換</h2>
+        <div class="format-options">
+          <label class="format-option active">
+            <input type="radio" name="format" value="mp3" checked />
+            <span class="format-label">MP3</span>
+            <span class="format-desc">汎用的・軽量</span>
+          </label>
+          <label class="format-option">
+            <input type="radio" name="format" value="wav" />
+            <span class="format-label">WAV</span>
+            <span class="format-desc">高音質・大きめ</span>
+          </label>
+        </div>
+        <button class="btn btn-convert" id="convert-btn">
+          <span class="btn-icon">⚡</span> 変換開始
+        </button>
+      </section>
+
+      <!-- 変換中 -->
+      <section class="card hidden" id="progress-section">
+        <div class="progress-container">
+          <div class="progress-header">
+            <span class="progress-status" id="progress-status">準備中...</span>
+            <span class="progress-percent" id="progress-percent">0%</span>
+          </div>
+          <div class="progress-bar">
+            <div class="progress-fill" id="progress-fill"></div>
+          </div>
+          <p class="progress-note">※ ブラウザ内で処理しています。データは外部に送信されません。</p>
+        </div>
+      </section>
+
+      <!-- ステップ3: ダウンロード -->
+      <section class="card hidden" id="download-section">
+        <div class="step-badge step-done">STEP 3</div>
+        <h2>✅ 変換完了！</h2>
+        <div class="download-info">
+          <p class="download-filename" id="download-filename"></p>
+          <p class="download-size" id="download-size"></p>
+        </div>
+        <button class="btn btn-download" id="download-btn">
+          <span class="btn-icon">⬇️</span> 音声ファイルをダウンロード
+        </button>
+        <div class="next-steps">
+          <h3>📋 次のステップ</h3>
+          <ol>
+            <li>ダウンロードした音声ファイルを保存</li>
+            <li>Geminiの議事録GEMを開く</li>
+            <li>📎ボタンから音声ファイルを添付</li>
+            <li>「この音声の議事録を作って」と送信</li>
+          </ol>
+        </div>
+        <button class="btn btn-small btn-another" id="another-btn">別の動画を変換</button>
+      </section>
+    </main>
+
+    <footer class="footer">
+      <p>🔒 すべての処理はブラウザ内で完結します。動画データは一切外部に送信されません。</p>
+    </footer>
+  </div>
+
+  <script type="module" src="/main.js"></script>
+</body>
+</html>
